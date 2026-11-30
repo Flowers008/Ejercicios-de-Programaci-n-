@@ -133,9 +133,9 @@ void main() {
     sc.close();
 }
 
-public static void buscarNumero(Scanner teclado, ArrayList<Double> numeros) {
+public static void buscarNumero(Scanner sc, ArrayList<Double> numeros) {
 
-    double numeroBuscado = pedirNumero(teclado, "Introduce el número que quieres buscar: ");
+    double numeroBuscado = pedirNumero(sc, "Introduce el número que quieres buscar: ");
 
     boolean encontrado = false;
 
@@ -154,9 +154,9 @@ public static void buscarNumero(Scanner teclado, ArrayList<Double> numeros) {
     }
 }
 
-public static void borrarNumero(Scanner teclado, ArrayList<Double> numeros) {
+public static void borrarNumero(Scanner sc, ArrayList<Double> numeros) {
 
-    double numeroBuscado = pedirNumero(teclado, "Introduce el número que quieres borrar: ");
+    double numeroBuscado = pedirNumero(sc, "Introduce el número que quieres borrar: ");
 
     boolean borrado = numeros.remove(numeroBuscado);
 
@@ -183,20 +183,20 @@ public static void convertirEnArray(ArrayList<Double> numeros) {
     }
 }
 
-public static void insertarAlFinal(Scanner teclado, ArrayList<Double> numeros) {
+public static void insertarAlFinal(Scanner sc, ArrayList<Double> numeros) {
 
-    double numeroNuevo = pedirNumero(teclado, "Introduce el número que quieres añadir al final: ");
+    double numeroNuevo = pedirNumero(sc, "Introduce el número que quieres añadir al final: ");
 
     numeros.add(numeroNuevo);
 
     System.out.println("Número añadido correctamente.");
 }
 
-public static void insertarEnPosicion(Scanner teclado, ArrayList<Double> numeros) {
+public static void insertarEnPosicion(Scanner sc, ArrayList<Double> numeros) {
 
-    double numeroNuevo = pedirNumero(teclado, "Introduce el número que quieres insertar: ");
+    double numeroNuevo = pedirNumero(sc, "Introduce el número que quieres insertar: ");
 
-    int posicion = pedirPosicion(teclado, "Introduce la posición donde quieres insertarlo: ");
+    int posicion = pedirPosicion(sc, "Introduce la posición donde quieres insertarlo: ");
 
     if (posicion >= 0 && posicion <= numeros.size()) {
         numeros.add(posicion, numeroNuevo);
@@ -206,14 +206,14 @@ public static void insertarEnPosicion(Scanner teclado, ArrayList<Double> numeros
     }
 }
 
-public static void borrarEnPosicion(Scanner teclado, ArrayList<Double> numeros) {
+public static void borrarEnPosicion(Scanner sc, ArrayList<Double> numeros) {
 
     if (numeros.isEmpty()) {
         System.out.println("El ArrayList está vacío.");
         return;
     }
 
-    int posicion = pedirPosicion(teclado, "Introduce la posición del número que quieres borrar: ");
+    int posicion = pedirPosicion(sc, "Introduce la posición del número que quieres borrar: ");
 
     if (posicion >= 0 && posicion < numeros.size()) {
 
@@ -245,7 +245,7 @@ public static void calcularSumaYMedia(ArrayList<Double> numeros) {
     System.out.println("Media aritmética: " + media);
 }
 
-public static double pedirNumero(Scanner teclado, String mensaje) {
+public static double pedirNumero(Scanner sc, String mensaje) {
 
     double numero = 0;
     boolean valido = false;
@@ -253,12 +253,12 @@ public static double pedirNumero(Scanner teclado, String mensaje) {
     do {
         try {
             System.out.print(mensaje);
-            numero = teclado.nextDouble();
+            numero = sc.nextDouble();
             valido = true;
 
         } catch (InputMismatchException e) {
             System.out.println("Error: debes introducir un número válido.");
-            teclado.nextLine();
+            sc.nextLine();
         }
 
     } while (!valido);
@@ -266,7 +266,7 @@ public static double pedirNumero(Scanner teclado, String mensaje) {
     return numero;
 }
 
-public static int pedirPosicion(Scanner teclado, String mensaje) {
+public static int pedirPosicion(Scanner sc, String mensaje) {
 
     int posicion = 0;
     boolean valido = false;
@@ -274,12 +274,12 @@ public static int pedirPosicion(Scanner teclado, String mensaje) {
     do {
         try {
             System.out.print(mensaje);
-            posicion = teclado.nextInt();
+            posicion = sc.nextInt();
             valido = true;
 
         } catch (InputMismatchException e) {
             System.out.println("Error: debes introducir un número entero.");
-            teclado.nextLine();
+            sc.nextLine();
         }
 
     } while (!valido);
