@@ -17,7 +17,7 @@ void main() {
 
         do {
             try {
-                System.out.print("Introduce un número real: ");
+                System.out.print("Introduce un número: ");
                 numero = sc.nextDouble();
 
                 numeroValido = true;
