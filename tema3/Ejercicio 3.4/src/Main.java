@@ -23,7 +23,7 @@ public class Main {
                     System.out.print("Introduce el nombre del contacto: ");
                     nombre = sc.nextLine();
                     mapa.put(numero, nombre);
-                    System.out.println("¡Contacto añadido con éxito!");
+                    System.out.println("Contacto añadido");
                     break;
 
                 case 2:
