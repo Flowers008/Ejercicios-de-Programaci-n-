@@ -19,14 +19,14 @@ public class Persona {
         this.nombre = nombre.trim();
     }
 
-        public Persona(String nombre, int dNacimiento, int mNacimiento, int aNacimiento,
-                       String direccion, String codigoPostal, String ciudad) {
-            setNombre(nombre);
-            setFechaNacimiento(dNacimiento, mNacimiento, aNacimiento);
-            setDireccion(direccion);
-            setCodigoPostal(codigoPostal);
-            setCiudad(ciudad);
-        }
+    public Persona(String nombre, int dNacimiento, int mNacimiento, int aNacimiento,
+                   String direccion, String codigoPostal, String ciudad) {
+        setNombre(nombre);
+        setFechaNacimiento(dNacimiento, mNacimiento, aNacimiento);
+        setDireccion(direccion);
+        setCodigoPostal(codigoPostal);
+        setCiudad(ciudad);
+    }
 
     public void setFechaNacimiento(int dia, int mes, int anio) {
         int anioActual = LocalDate.now().getYear();

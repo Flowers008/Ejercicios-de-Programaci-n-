@@ -7,21 +7,16 @@ public class Main {
 
         try {
             personas.add(new Persona("Ana Martínez", 14, 5, 1985, "Calle Mayor 12", "03201", "Elche"));
-            personas.add(new Persona("Carlos Gómez", 22, 11, 2012, "Av. de la Libertad 45", "03204", "Elche"));
-            personas.add(new Persona("Elena Ruiz", 3, 2, 1978, "Gran Vía 8", "28013", "Madrid"));
-            personas.add(new Persona("Javier López", 19, 8, 2008, "Calle Real 30", "46001", "Valencia"));
-            personas.add(new Persona("Lucía Fernández", 29, 2, 2000, "Plaza Baix 4", "03202", "elche"));
+            personas.add(new Persona("Carlos Gómez", 22, 8, 1999, "Av. de la Libertad 45", "03204", "ELCHE"));
+            personas.add(new Persona("Elena Ruiz", 3, 1, 1978, "Gran Vía 8", "28013", "Madrid"));
+            personas.add(new Persona("Javier López", 8, 11, 2008, "Calle Real 30", "46001", "Valencia"));
+            personas.add(new Persona("Lucía Fernández", 11, 2, 2005, "Plaza Baix 4", "03202", "elche"));
         } catch (IllegalArgumentException e) {
             System.out.println("Error al crear persona: " + e.getMessage());
             return;
         }
 
-        if (personas.isEmpty()) {
-            System.out.println("No hay personas registradas.");
-            return;
-        }
-
-        Persona mayor = personas.get(0);
+        Persona mayor = personas.getFirst();
         for (Persona p : personas) {
             if (p.getFechaNacimiento().isBefore(mayor.getFechaNacimiento())) {
                 mayor = p;
